@@ -1,22 +1,23 @@
+       
 import pyperclip
-message="0.1,0.2"
-key=6
-mode = 'encrypt'
-SYMBOLS = "1 2 3 4 5 6 7 8 9,"
-translated = ''
-for symbols in message:
-	if symbols in SYMBOLS:
-           symbolIndex=SYMBOLS.find(symbols)
-           if mode =='encrypt':    
-             translatedIndex = symbolIndex + key
-           elif mode == 'decrypt':
-             translatedIndex = symbolIndex - key 
-           if translatedIndex >= len(SYMBOLS):
-             translatedIndex = translatedIndex-len(SYMBOLS)   
-           elif translatedIndex < 0:
-             translatedIndex = translatedIndex + len(SYMBOLS) 
-           translated = translated + SYMBOLS[translatedIndex]
-	else:
-		translated = translated + symbols	               			    
+
+message = "0.1,0.2"
+key = 6
+mode = "encrypt"
+SYMBOLS = "0123456789.,"
+
+translated = ""
+for symbol in message:
+    if symbol in SYMBOLS:
+        symbol_index = SYMBOLS.find(symbol)
+        if mode == "encrypt":
+            translated_index = symbol_index + key
+        elif mode == "decrypt":
+            translated_index = symbol_index - key
+        translated_index = translated_index % len(SYMBOLS)
+        translated = translated + SYMBOLS[translated_index]
+    else:
+        translated = translated + symbol
+
 print(translated)
-pyperclip.copy(translated)        
+pyperclip.copy(translated)
